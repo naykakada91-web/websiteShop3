@@ -1,0 +1,91 @@
+    /* ===== CUSTOM CAROUSEL STYLES ===== */
+    #heroCarousel {
+      width: 100%;
+      border-radius: 48px;
+      overflow: hidden;
+    }
+    
+    .hero-image-card {
+      background: white;
+      border-radius: 48px;
+      padding: 0.8rem;
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+    }
+    
+    .hero-image-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 40px;
+      object-fit: cover;
+      aspect-ratio: 1 / 1;
+      background: #f6ede5;
+    }
+    
+    /* Custom indicators (dots) */
+    .custom-indicators {
+      bottom: -30px;
+    }
+    
+    .custom-indicators button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #c27e4a;
+      opacity: 0.5;
+      margin: 0 5px;
+    }
+    
+    .custom-indicators button.active {
+      opacity: 1;
+      background-color: #c27e4a;
+      transform: scale(1.2);
+    }
+    
+    /* Custom prev/next buttons */
+    .custom-control {
+      width: 5%;
+      opacity: 0.6;
+      transition: opacity 0.3s;
+    }
+    
+    .custom-control:hover {
+      opacity: 1;
+    }
+    
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      background-color: #c27e4a;
+      border-radius: 50%;
+      padding: 20px;
+      background-size: 50%;
+    }
+    
+    /* Hover effect for image card */
+    .image-card-hover {
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+    }
+    
+    .image-card-hover:hover {
+      transform: scale(1.02) translateY(-6px);
+      box-shadow: 0 30px 45px -10px rgba(0, 0, 0, 0.25);
+    }
+    
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(28px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeSlideRight {
+      0% { opacity: 0; transform: translateX(25px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    
+    .animate-hero-content {
+      animation: fadeSlideUp 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }
+    
+    .animate-hero-image {
+      animation: fadeSlideRight 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+    }

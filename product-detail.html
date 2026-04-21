@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Detail | Bloom & Co. - Black & Blue</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", system-ui, sans-serif;
+      }
+
+      /* Black & Blue Theme */
+      body {
+        background: rgb(10, 12, 18);
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          rgb(0, 0, 0) 0%,
+          rgb(10, 25, 55) 100%
+        );
+        color: rgb(255, 255, 255);
+        padding: 18px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(0, 150, 255, 0.3);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .logo {
+        font-size: 26px;
+        font-weight: 800;
+        cursor: pointer;
+        background: linear-gradient(135deg, rgb(0, 200, 255), rgb(0, 80, 255));
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: rgb(220, 230, 255);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 40px;
+        background: rgba(0, 100, 255, 0.15);
+        transition: 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: rgb(0, 120, 255);
+        color: rgb(255, 255, 255);
+        box-shadow: 0 0 8px rgba(0, 120, 255, 0.6);
+      }
+
+      .cart-icon {
+        position: relative;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: rgb(0, 200, 255);
+        color: rgb(0, 0, 0);
+        font-size: 12px;
+        font-weight: bold;
+        padding: 2px 6px;
+        border-radius: 50%;
+        box-shadow: 0 0 4px cyan;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 24px;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-bottom: 30px;
+        color: rgb(0, 180, 255);
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+
+      .back-link:hover {
+        color: rgb(0, 200, 255);
+        transform: translateX(-4px);
+      }
+
+      .product-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        background: rgb(18, 22, 35);
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(0, 150, 255, 0.2);
+      }
+
+      .detail-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 400px;
+      }
+
+      .detail-info {
+        padding: 40px 40px 40px 0;
+      }
+
+      .detail-info h1 {
+        font-size: 32px;
+        margin-bottom: 12px;
+        color: rgb(230, 240, 255);
+      }
+
+      .category-badge {
+        display: inline-block;
+        background: rgba(0, 120, 255, 0.2);
+        color: rgb(0, 180, 255);
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .price {
+        font-size: 32px;
+        font-weight: 800;
+        color: rgb(0, 180, 255);
+        margin: 20px 0;
+      }
+
+      .description {
+        color: rgb(160, 170, 200);
+        line-height: 1.6;
+        margin: 20px 0;
+      }
+
+      .buy-btn {
+        background: rgb(0, 80, 200);
+        color: white;
+        border: none;
+        padding: 16px 32px;
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 60px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 20px;
+        transition: 0.2s;
+      }
+
+      .buy-btn:hover {
+        background: rgb(0, 120, 255);
+        box-shadow: 0 0 12px rgba(0, 120, 255, 0.5);
+        transform: scale(1.02);
+      }
+
+      .related-products {
+        margin-top: 60px;
+      }
+
+      .related-products h3 {
+        font-size: 24px;
+        margin-bottom: 24px;
+        color: rgb(220, 230, 255);
+      }
+
+      .related-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 20px;
+      }
+
+      .related-item {
+        background: rgb(18, 22, 35);
+        border-radius: 16px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        transition: 0.2s;
+        border: 1px solid rgba(0, 120, 255, 0.2);
+      }
+
+      .related-item:hover {
+        transform: translateY(-4px);
+        border-color: rgba(0, 150, 255, 0.6);
+        box-shadow: 0 8px 20px rgba(0, 100, 255, 0.2);
+      }
+
+      .related-item img {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+      }
+
+      .related-item p {
+        padding: 12px;
+        font-weight: 600;
+        text-align: center;
+        color: rgb(230, 240, 255);
+      }
+
+      .related-item .related-price {
+        color: rgb(0, 180, 255);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgb(0, 20, 50);
+        backdrop-filter: blur(8px);
+        color: rgb(0, 200, 255);
+        padding: 12px 24px;
+        border-radius: 60px;
+        font-size: 14px;
+        z-index: 1000;
+        opacity: 0;
+        transition: 0.2s;
+        pointer-events: none;
+        border: 1px solid rgba(0, 150, 255, 0.5);
+      }
+
+      .toast.show {
+        opacity: 1;
+      }
+
+      @media (max-width: 768px) {
+        .product-detail {
+          grid-template-columns: 1fr;
+        }
+        .detail-info {
+          padding: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo" onclick="location.href = 'index.html'">
+        ⚡ BLOOM & CO.
+      </div>
+      <div class="nav-links">
+        <a href="index.html">🏠 Home</a>
+        <a href="products.html">📋 Products</a>
+        <a href="cart.html" class="cart-icon"
+          >🛒 Cart <span id="cartCount" class="cart-count">0</span></a
+        >
+      </div>
+    </header>
+
+    <div class="container">
+      <a href="javascript:history.back()" class="back-link">← ត្រឡប់ក្រោយ</a>
+      <div class="product-detail" id="productDetail"></div>
+      <div class="related-products" id="relatedProducts"></div>
+    </div>
+
+    <div id="toast" class="toast">🌀 បានបន្ថែមក្នុងរទេះ!</div>
+
+    <script>
+      // ==================== 30+ PRODUCTS (same as home page) ====================
+      const PRODUCTS = [
+        {
+          id: 1,
+          name: "Cropped Knit Sweater",
+          category: "សម្លៀកបំពាក់",
+          price: 39,
+          image:
+            "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=600&fit=crop",
+          description:
+            "អាវប៉ាក់ទាន់សម័យ ធ្វើពីរោមចៀមទន់ៗ សមរម្យសម្រាប់រដូវត្រជាក់",
+        },
+        {
+          id: 2,
+          name: "High-top Leather Sneakers",
+          category: "ស្បែកជើង",
+          price: 89,
+          image:
+            "https://images.unsplash.com/photo-1549298916-f52d724204b4?w=600&h=600&fit=crop",
+          description: "ស្បែកជើងកវែងស្បែកពិត ម៉ូតទាន់សម័យ",
+        },
+        {
+          id: 3,
+          name: "Canvas Tote Bag",
+          category: "កាបូប",
+          price: 29,
+          image:
+            "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?w=600&h=600&fit=crop",
+          description: "កាបូបក្រណាត់ជាប់បានយូរ ប្រើប្រាស់ប្រចាំថ្ងៃ",
+        },
+        {
+          id: 4,
+          name: "Wireless Headphones",
+          category: "គ្រឿងអេឡិចត្រូនិក",
+          price: 129,
+          image:
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&h=600&fit=crop",
+          description: "កាសស្តាប់តន្ត្រីឥតខ្សែ គុណភាពសំឡេងខ្ពស់",
+        },
+        {
+          id: 5,
+          name: "Rose Quartz Face Roller",
+          category: "គ្រឿងសម្អាង",
+          price: 22,
+          image:
+            "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&h=600&fit=crop",
+          description: "ក្រឡុកថ្មរ៉ែថ្មខៀវ សម្រាប់ម៉ាស្សាមុខ",
+        },
+        {
+          id: 6,
+          name: "Silver Minimalist Necklace",
+          category: "គ្រឿងអលង្ការ",
+          price: 34,
+          image:
+            "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&h=600&fit=crop",
+          description: "ខ្សែកប្រាក់រចនាបែបទំនើប",
+        },
+        {
+          id: 7,
+          name: "Beanie Hat",
+          category: "មួក",
+          price: 18,
+          image:
+            "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=600&h=600&fit=crop",
+          description: "មួកប៉ាក់ក្តៅ សម្រាប់រដូវរងា",
+        },
+        {
+          id: 8,
+          name: "Ultraboost Running Shoes",
+          category: "ស្បែកជើង",
+          price: 112,
+          image:
+            "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=600&h=600&fit=crop",
+          description: "ស្បែកជើងរត់ប្រណាំង ជួយស្រូបទម្ងន់",
+        },
+        {
+          id: 9,
+          name: "Keychain",
+          category: "គ្រឿងបន្លាស់",
+          price: 8,
+          image:
+            "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600&h=600&fit=crop",
+          description: "ចិញ្ចៀនដាក់កូនសោ",
+        },
+        {
+          id: 10,
+          name: "Smart Watch Series 8",
+          category: "គ្រឿងអេឡិចត្រូនិក",
+          price: 249,
+          image:
+            "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600&h=600&fit=crop",
+          description: "នាឡិកាឆ្លាតវៃ វាស់ចង្វាក់បេះដូង",
+        },
+        {
+          id: 11,
+          name: "ក្រមារខ្មែរ (Krama)",
+          category: "ក្រមារ",
+          price: 12,
+          image:
+            "https://images.unsplash.com/photo-1589318414422-dc2a5b8f3d3e?w=600&h=600&fit=crop",
+          description: "ក្រមារខ្មែរពិតប្រាកដ ត្បាញដោយដៃ",
+        },
+        {
+          id: 12,
+          name: "សំពត់ហូល (Hol Silk)",
+          category: "សូត្រខ្មែរ",
+          price: 85,
+          image:
+            "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600&h=600&fit=crop",
+          description: "សំពត់សូត្រហូល លំនាំបុរាណខ្មែរ",
+        },
+        {
+          id: 13,
+          name: "គ្រឿងស្មូនខ្មែរ (Pottery)",
+          category: "ស្មូន",
+          price: 22,
+          image:
+            "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe461?w=600&h=600&fit=crop",
+          description: "គ្រឿងស្មូនធ្វើដោយដៃ រចនាប័ទ្មខ្មែរ",
+        },
+        {
+          id: 14,
+          name: "ម្រេចកំពត (Kampot Pepper)",
+          category: "គ្រឿងទេស",
+          price: 15,
+          image:
+            "https://images.unsplash.com/photo-1596040033229-a9821a2f5c8a?w=600&h=600&fit=crop",
+          description: "ម្រេចកំពត មានរសជាតិឆ្ងាញ់ល្បីល្បាញ",
+        },
+        {
+          id: 15,
+          name: "ស្ករត្នោត (Palm Sugar)",
+          category: "បង្អែមខ្មែរ",
+          price: 7,
+          image:
+            "https://images.unsplash.com/photo-1582488778717-9c2f2b5f7a0a?w=600&h=600&fit=crop",
+          description: "ស្ករត្នោតសុទ្ធ គ្មានជាតិផ្អែមលាយ",
+        },
+      ];
+
+      // Helper functions
+      function getCart() {
+        const cart = localStorage.getItem("cart");
+        return cart ? JSON.parse(cart) : [];
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+      }
+
+      function addToCart(productId) {
+        const cart = getCart();
+        const existing = cart.find((item) => item.id === productId);
+        const product = PRODUCTS.find((p) => p.id === productId);
+
+        if (existing) {
+          existing.quantity++;
+        } else {
+          cart.push({ ...product, quantity: 1 });
+        }
+        saveCart(cart);
+        showToast();
+      }
+
+      function updateCartCount() {
+        const cart = getCart();
+        const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.querySelectorAll("#cartCount").forEach((el) => {
+          if (el) el.textContent = total;
+        });
+      }
+
+      function showToast() {
+        const toast = document.getElementById("toast");
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 1500);
+      }
+
+      // Get product ID from URL
+      function getProductIdFromURL() {
+        const params = new URLSearchParams(window.location.search);
+        return parseInt(params.get("id"));
+      }
+
+      // Render product detail
+      function renderProductDetail() {
+        const productId = getProductIdFromURL();
+        const product = PRODUCTS.find((p) => p.id === productId);
+
+        if (!product) {
+          document.getElementById("productDetail").innerHTML =
+            '<div style="color: white; text-align: center; padding: 60px;">ផលិតផលមិនមានទេ</div>';
+          return;
+        }
+
+        const container = document.getElementById("productDetail");
+        container.innerHTML = `
+        <div class="detail-image">
+          <img src="${product.image}" alt="${product.name}">
+        </div>
+        <div class="detail-info">
+          <span class="category-badge">${product.category}</span>
+          <h1>${product.name}</h1>
+          <div class="price">$${product.price}</div>
+          <div class="description">${product.description || "ផលិតផលដែលមានគុណភាពខ្ពស់ រចនាប័ទ្មទាន់សម័យ សាកសមសម្រាប់អ្នកគ្រប់គ្នា។"}</div>
+          <button class="buy-btn" onclick="addToCart(${product.id})">🛍️ បន្ថែមទៅរទេះ</button>
+        </div>
+      `;
+      }
+
+      // Render related products (same category)
+      function renderRelatedProducts() {
+        const productId = getProductIdFromURL();
+        const currentProduct = PRODUCTS.find((p) => p.id === productId);
+
+        if (!currentProduct) return;
+
+        const related = PRODUCTS.filter(
+          (p) => p.category === currentProduct.category && p.id !== productId,
+        ).slice(0, 4);
+
+        if (related.length === 0) {
+          document.getElementById("relatedProducts").innerHTML = "";
+          return;
+        }
+
+        const container = document.getElementById("relatedProducts");
+        container.innerHTML = `
+        <h3>📦 ផលិតផលស្រដៀងគ្នា</h3>
+        <div class="related-grid">
+          ${related
+            .map(
+              (p) => `
+            <div class="related-item" onclick="location.href='product-detail.html?id=${p.id}'">
+              <img src="${p.image}" alt="${p.name}">
+              <p>${p.name}<br><span class="related-price">$${p.price}</span></p>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      `;
+      }
+
+      // Initialize page
+      renderProductDetail();
+      renderRelatedProducts();
+      updateCartCount();
+    </script>
+  </body>
+</html>

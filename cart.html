@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart | Bloom & Co. — Black & Blue (100 Products)</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Inter", system-ui, sans-serif;
+      }
+
+      /* Black & Blue Theme — deep dark with electric blue accents */
+      body {
+        background: rgb(10, 12, 18);
+      }
+
+      header {
+        background: linear-gradient(
+          135deg,
+          rgb(0, 0, 0) 0%,
+          rgb(10, 25, 55) 100%
+        );
+        color: rgb(255, 255, 255);
+        padding: 18px 28px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid rgba(0, 150, 255, 0.3);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .logo {
+        font-size: 26px;
+        font-weight: 800;
+        cursor: pointer;
+        background: linear-gradient(135deg, rgb(0, 200, 255), rgb(0, 80, 255));
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        letter-spacing: -0.5px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: rgb(220, 230, 255);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 40px;
+        background: rgba(0, 100, 255, 0.15);
+        transition: 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: rgb(0, 120, 255);
+        color: rgb(255, 255, 255);
+        box-shadow: 0 0 8px rgba(0, 120, 255, 0.6);
+      }
+
+      .cart-icon {
+        position: relative;
+      }
+
+      .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: rgb(0, 200, 255);
+        color: rgb(0, 0, 0);
+        font-size: 12px;
+        font-weight: bold;
+        padding: 2px 6px;
+        border-radius: 50%;
+        box-shadow: 0 0 4px cyan;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 24px;
+      }
+
+      .cart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+
+      .cart-header h1 {
+        font-size: 32px;
+        color: rgb(220, 230, 255);
+      }
+
+      .clear-cart {
+        background: rgb(220, 38, 38);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 40px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+
+      .clear-cart:hover {
+        background: rgb(185, 28, 28);
+        box-shadow: 0 0 8px rgba(220, 38, 38, 0.4);
+      }
+
+      .cart-empty {
+        text-align: center;
+        padding: 80px 20px;
+        background: rgb(18, 22, 35);
+        border-radius: 32px;
+        border: 1px solid rgba(0, 120, 255, 0.2);
+      }
+
+      .cart-empty h2 {
+        color: rgb(148, 163, 184);
+        margin-bottom: 20px;
+      }
+
+      .cart-empty a {
+        background: rgb(0, 80, 200);
+        color: white;
+        text-decoration: none;
+        padding: 12px 28px;
+        border-radius: 40px;
+        display: inline-block;
+        font-weight: 600;
+        transition: 0.2s;
+      }
+
+      .cart-empty a:hover {
+        background: rgb(0, 120, 255);
+        box-shadow: 0 0 10px rgba(0, 120, 255, 0.5);
+      }
+
+      .cart-items {
+        background: rgb(18, 22, 35);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(0, 150, 255, 0.2);
+      }
+
+      .cart-item {
+        display: grid;
+        grid-template-columns: 100px 1fr auto auto auto;
+        gap: 20px;
+        align-items: center;
+        padding: 20px;
+        border-bottom: 1px solid rgba(30, 60, 100, 0.6);
+      }
+
+      .cart-item img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 150, 255, 0.3);
+      }
+
+      .item-info h4 {
+        font-size: 16px;
+        margin-bottom: 5px;
+        color: rgb(230, 240, 255);
+      }
+
+      .item-info .item-price {
+        color: rgb(0, 180, 255);
+        font-weight: 700;
+      }
+
+      .item-quantity {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .item-quantity button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 150, 255, 0.4);
+        background: rgb(10, 14, 23);
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+        transition: 0.2s;
+        color: rgb(0, 200, 255);
+      }
+
+      .item-quantity button:hover {
+        background: rgb(0, 120, 255);
+        color: white;
+        border-color: rgb(0, 120, 255);
+        box-shadow: 0 0 6px rgba(0, 120, 255, 0.5);
+      }
+
+      .item-quantity span {
+        font-weight: 600;
+        min-width: 30px;
+        text-align: center;
+        color: rgb(220, 230, 255);
+      }
+
+      .item-total {
+        font-weight: 800;
+        color: rgb(0, 180, 255);
+        font-size: 18px;
+      }
+
+      .remove-item {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: rgb(100, 116, 139);
+        transition: 0.2s;
+      }
+
+      .remove-item:hover {
+        color: rgb(239, 68, 68);
+        text-shadow: 0 0 4px rgba(239, 68, 68, 0.5);
+      }
+
+      .cart-summary {
+        margin-top: 30px;
+        background: rgb(18, 22, 35);
+        border-radius: 24px;
+        padding: 24px;
+        text-align: right;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(0, 150, 255, 0.2);
+      }
+
+      .cart-summary h3 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        color: rgb(220, 230, 255);
+      }
+
+      .cart-summary .total-price {
+        font-size: 32px;
+        font-weight: 800;
+        color: rgb(0, 180, 255);
+        margin: 15px 0;
+      }
+
+      .checkout-btn {
+        background: rgb(0, 150, 80);
+        color: white;
+        border: none;
+        padding: 14px 32px;
+        font-size: 18px;
+        font-weight: 700;
+        border-radius: 60px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      .checkout-btn:hover {
+        background: rgb(0, 180, 100);
+        transform: scale(1.02);
+        box-shadow: 0 0 12px rgba(0, 200, 100, 0.4);
+      }
+
+      @media (max-width: 768px) {
+        .cart-item {
+          grid-template-columns: 70px 1fr;
+          gap: 12px;
+          position: relative;
+        }
+        .cart-item .item-quantity {
+          grid-column: 2;
+        }
+        .cart-item .item-total {
+          grid-column: 2;
+        }
+        .cart-item .remove-item {
+          position: absolute;
+          right: 20px;
+          top: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo" onclick="location.href = 'index.html'">
+        ⚡ BLOOM & CO. | 100 Products
+      </div>
+      <div class="nav-links">
+        <a href="index.html">🏠 Home</a>
+        <a href="products.html">📋 Products</a>
+        <a href="cart.html" class="active cart-icon"
+          >🛒 Cart <span id="cartCount" class="cart-count">0</span></a
+        >
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="cart-header">
+        <h1>🛒 រទេ៚ទិញទំនិញរបស់អ្នក</h1>
+        <button class="clear-cart" onclick="clearCart()">🗑️ លុបទាំងអស់</button>
+      </div>
+
+      <div id="cart-container">
+        <!-- Cart items will be displayed here -->
+      </div>
+    </div>
+
+    <script>
+      // ==================== 100 PRODUCTS (50 International + 50 Khmer) ====================
+      const PRODUCTS = [
+        // International Products 1-20
+        {
+          id: 1,
+          name: "Cropped Knit Sweater",
+          category: "Clothes",
+          price: 39,
+          image:
+            "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300&h=300&fit=crop",
+        },
+        {
+          id: 2,
+          name: "High-top Leather Sneakers",
+          category: "Shoes",
+          price: 89,
+          image:
+            "https://images.unsplash.com/photo-1549298916-f52d724204b4?w=300&h=300&fit=crop",
+        },
+        {
+          id: 3,
+          name: "Canvas Tote Bag",
+          category: "Bags",
+          price: 29,
+          image:
+            "https://images.pexels.com/photos/1152077/pexels-photo-1152077.jpeg?w=300&h=300&fit=crop",
+        },
+        {
+          id: 4,
+          name: "Wireless Headphones",
+          category: "Electronics",
+          price: 129,
+          image:
+            "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop",
+        },
+        {
+          id: 5,
+          name: "Rose Quartz Face Roller",
+          category: "Beauty",
+          price: 22,
+          image:
+            "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=300&h=300&fit=crop",
+        },
+        {
+          id: 6,
+          name: "Silver Minimalist Necklace",
+          category: "Accessories",
+          price: 34,
+          image:
+            "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=300&h=300&fit=crop",
+        },
+        {
+          id: 7,
+          name: "Beanie Hat",
+          category: "Hats",
+          price: 18,
+          image:
+            "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?w=300&h=300&fit=crop",
+        },
+        {
+          id: 8,
+          name: "Ultraboost Running Shoes",
+          category: "Sports",
+          price: 112,
+          image:
+            "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=300&h=300&fit=crop",
+        },
+        {
+          id: 9,
+          name: "Minimalist Keychain",
+          category: "Accessories",
+          price: 8,
+          image:
+            "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300&h=300&fit=crop",
+        },
+        {
+          id: 10,
+          name: "Smart Watch Series 8",
+          category: "Electronics",
+          price: 249,
+          image:
+            "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=300&h=300&fit=crop",
+        },
+        {
+          id: 11,
+          name: "Ceramic Coffee Mug",
+          category: "Kitchenware",
+          price: 15,
+          image:
+            "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=300&h=300&fit=crop",
+        },
+        {
+          id: 12,
+          name: "Yoga Mat",
+          category: "Sports",
+          price: 35,
+          image:
+            "https://images.unsplash.com/photo-1592432678016-e910b452f9a2?w=300&h=300&fit=crop",
+        },
+        {
+          id: 13,
+          name: "Decorative Pillow",
+          category: "Home Decor",
+          price: 25,
+          image:
+            "https://images.unsplash.com/photo-1584100936595-c0654b55a2e6?w=300&h=300&fit=crop",
+        },
+        {
+          id: 14,
+          name: "Children's Puzzle",
+          category: "Toys",
+          price: 12,
+          image:
+            "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=300&h=300&fit=crop",
+        },
+        {
+          id: 15,
+          name: "Bestseller Novel",
+          category: "Books",
+          price: 18,
+          image:
+            "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=300&h=300&fit=crop",
+        },
+        {
+          id: 16,
+          name: "Gold Hoop Earrings",
+          category: "Jewelry",
+          price: 45,
+          image:
+            "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&h=300&fit=crop",
+        },
+        {
+          id: 17,
+          name: "Classic Wrist Watch",
+          category: "Watches",
+          price: 199,
+          image:
+            "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=300&h=300&fit=crop",
+        },
+        {
+          id: 18,
+          name: "Polarized Sunglasses",
+          category: "Sunglasses",
+          price: 55,
+          image:
+            "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=300&fit=crop",
+        },
+        {
+          id: 19,
+          name: "Wool Winter Scarf",
+          category: "Scarves",
+          price: 28,
+          image:
+            "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=300&h=300&fit=crop",
+        },
+        {
+          id: 20,
+          name: "Leather Belt",
+          category: "Belts",
+          price: 32,
+          image:
+            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=300&fit=crop",
+        },
+
+        // Khmer Products 21-70 (50 products)
+        {
+          id: 21,
+          name: "ក្រមារខ្មែរ (Krama)",
+          category: "គ្រឿងបន្លាស់",
+          price: 12,
+          image:
+            "https://images.unsplash.com/photo-1589318414422-dc2a5b8f3d3e?w=300&h=300&fit=crop",
+        },
+        {
+          id: 22,
+          name: "សំពត់ហូល (Hol Silk)",
+          category: "សម្លៀកបំពាក់",
+          price: 85,
+          image:
+            "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=300&fit=crop",
+        },
+        {
+          id: 23,
+          name: "ថាសប្រាក់ (Silver Tray)",
+          category: "គ្រឿងបន្លាស់",
+          price: 120,
+          image:
+            "https://images.unsplash.com/photo-1588005457703-9f911d6b1c71?w=300&h=300&fit=crop",
+        },
+        {
+          id: 24,
+          name: "កន្ត្រកឫស្សី (Bamboo Basket)",
+          category: "Home Decor",
+          price: 8,
+          image:
+            "https://images.unsplash.com/photo-1593526492327-071fbb5c5d6b?w=300&h=300&fit=crop",
+        },
+        {
+          id: 25,
+          name: "រូបចម្លាក់ព្រះពុទ្ធ (Buddha)",
+          category: "Home Decor",
+          price: 45,
+          image:
+            "https://images.unsplash.com/photo-1567346492145-6ac0a2d72c6c?w=300&h=300&fit=crop",
+        },
+        {
+          id: 26,
+          name: "សូត្រខ្មែរ (Khmer Silk)",
+          category: "សម្លៀកបំពាក់",
+          price: 95,
+          image:
+            "https://images.unsplash.com/photo-1599733589046-47ec8b5e8b9a?w=300&h=300&fit=crop",
+        },
+        {
+          id: 27,
+          name: "គ្រឿងស្មូន (Pottery)",
+          category: "Home Decor",
+          price: 22,
+          image:
+            "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe461?w=300&h=300&fit=crop",
+        },
+        {
+          id: 28,
+          name: "ប្រេងក្រអូប (Oil)",
+          category: "Beauty",
+          price: 18,
+          image:
+            "https://images.unsplash.com/photo-1602939444907-6e688c0b9f87?w=300&h=300&fit=crop",
+        },
+        {
+          id: 29,
+          name: "ឈើចម្លាក់ដំរី (Wood Elephant)",
+          category: "Home Decor",
+          price: 32,
+          image:
+            "https://images.unsplash.com/photo-1559791273-7e6b6c0f38c9?w=300&h=300&fit=crop",
+        },
+        {
+          id: 30,
+          name: "ផ្ទាំងគំនូរអង្គរ (Angkor Art)",
+          category: "Home Decor",
+          price: 65,
+          image:
+            "https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?w=300&h=300&fit=crop",
+        },
+        {
+          id: 31,
+          name: "ម្រេចកំពត (Kampot Pepper)",
+          category: "Food",
+          price: 15,
+          image:
+            "https://images.unsplash.com/photo-1596040033229-a9821a2f5c8a?w=300&h=300&fit=crop",
+        },
+        {
+          id: 32,
+          name: "ស្ករត្នោត (Palm Sugar)",
+          category: "Food",
+          price: 7,
+          image:
+            "https://images.unsplash.com/photo-1582488778717-9c2f2b5f7a0a?w=300&h=300&fit=crop",
+        },
+        {
+          id: 33,
+          name: "តែបៃតងខ្មែរ (Green Tea)",
+          category: "Food",
+          price: 9,
+          image:
+            "https://images.unsplash.com/photo-1594631252845-29fc4cc8cde9?w=300&h=300&fit=crop",
+        },
+        {
+          id: 34,
+          name: "ថ្នាំថ្កូវ (Balm)",
+          category: "Beauty",
+          price: 6,
+          image:
+            "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop",
+        },
+        {
+          id: 35,
+          name: "កាបូបសូត្រ (Silk Bag)",
+          category: "Bags",
+          price: 38,
+          image:
+            "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=300&h=300&fit=crop",
+        },
+        {
+          id: 36,
+          name: "អាវបុរាណ (Traditional Shirt)",
+          category: "សម្លៀកបំពាក់",
+          price: 55,
+          image:
+            "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=300&fit=crop",
+        },
+        {
+          id: 37,
+          name: "កន្សែងសូត្រ (Silk Scarf)",
+          category: "Scarves",
+          price: 19,
+          image:
+            "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=300&h=300&fit=crop",
+        },
+        {
+          id: 38,
+          name: "ខ្សែកខ្មែរ (Necklace)",
+          category: "Jewelry",
+          price: 28,
+          image:
+            "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=300&h=300&fit=crop",
+        },
+        {
+          id: 39,
+          name: "កងដៃប្រាក់ (Silver Bracelet)",
+          category: "Jewelry",
+          price: 24,
+          image:
+            "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=300&h=300&fit=crop",
+        },
+        {
+          id: 40,
+          name: "ថូស្មូន (Ceramic Vase)",
+          category: "Home Decor",
+          price: 31,
+          image:
+            "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=300&h=300&fit=crop",
+        },
+        {
+          id: 41,
+          name: "កម្រាលព្រំសូត្រ (Silk Carpet)",
+          category: "Home Decor",
+          price: 67,
+          image:
+            "https://images.unsplash.com/photo-1588005457703-9f911d6b1c71?w=300&h=300&fit=crop",
+        },
+        {
+          id: 42,
+          name: "ខ្សែក្រវាត់សូត្រ (Silk Belt)",
+          category: "Belts",
+          price: 16,
+          image:
+            "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&h=300&fit=crop",
+        },
+        {
+          id: 43,
+          name: "នាឡិកាឈើ (Wooden Watch)",
+          category: "Watches",
+          price: 48,
+          image:
+            "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=300&h=300&fit=crop",
+        },
+        {
+          id: 44,
+          name: "ក្រមារប៉ាក់ដៃ (Handwoven Krama)",
+          category: "គ្រឿងបន្លាស់",
+          price: 14,
+          image:
+            "https://images.unsplash.com/photo-1589318414422-dc2a5b8f3d3e?w=300&h=300&fit=crop",
+        },
+        {
+          id: 45,
+          name: "ឈុតសំពត់ហូល (Hol Set)",
+          category: "សម្លៀកបំពាក់",
+          price: 120,
+          image:
+            "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=300&fit=crop",
+        },
+        {
+          id: 46,
+          name: "ចង្កៀងឫស្សី (Bamboo Lamp)",
+          category: "Home Decor",
+          price: 21,
+          image:
+            "https://images.unsplash.com/photo-1593526492327-071fbb5c5d6b?w=300&h=300&fit=crop",
+        },
+        {
+          id: 47,
+          name: "រូបចម្លាក់អប្សរា (Apsara)",
+          category: "Home Decor",
+          price: 55,
+          image:
+            "https://images.unsplash.com/photo-1567346492145-6ac0a2d72c6c?w=300&h=300&fit=crop",
+        },
+        {
+          id: 48,
+          name: "ស្រាបាត់ដំបង (Wine)",
+          category: "Food",
+          price: 25,
+          image:
+            "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=300&h=300&fit=crop",
+        },
+        {
+          id: 49,
+          name: "នំបញ្ចុះ (Num Banh Chok)",
+          category: "Food",
+          price: 4,
+          image:
+            "https://images.unsplash.com/photo-1585042411096-df4c9b3c8ea4?w=300&h=300&fit=crop",
+        },
+        {
+          id: 50,
+          name: "ផ្លែក្រូចថ្លុង (Pomelo)",
+          category: "Food",
+          price: 6,
+          image:
+            "https://images.unsplash.com/photo-1574781330855-d0db8cc6a4a8?w=300&h=300&fit=crop",
+        },
+      ];
+
+      // Get cart from localStorage
+      function getCart() {
+        const cart = localStorage.getItem("cart");
+        return cart ? JSON.parse(cart) : [];
+      }
+
+      function saveCart(cart) {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        renderCart();
+      }
+
+      function updateCartCount() {
+        const cart = getCart();
+        const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const countElements = document.querySelectorAll("#cartCount");
+        countElements.forEach((el) => {
+          if (el) el.textContent = total;
+        });
+      }
+
+      function updateQuantity(productId, change) {
+        const cart = getCart();
+        const item = cart.find((i) => i.id === productId);
+        if (item) {
+          const newQuantity = item.quantity + change;
+          if (newQuantity <= 0) {
+            const index = cart.findIndex((i) => i.id === productId);
+            cart.splice(index, 1);
+          } else {
+            item.quantity = newQuantity;
+          }
+          saveCart(cart);
+        }
+      }
+
+      function removeItem(productId) {
+        const cart = getCart();
+        const index = cart.findIndex((i) => i.id === productId);
+        if (index !== -1) {
+          cart.splice(index, 1);
+          saveCart(cart);
+        }
+      }
+
+      function clearCart() {
+        if (confirm("តើអ្នកពិតជាចង់លុបរទេ៚ទាំងមូលមែនទេ?")) {
+          saveCart([]);
+        }
+      }
+
+      function calculateTotal(cart) {
+        return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+      }
+
+      function checkout() {
+        const cart = getCart();
+        if (cart.length === 0) {
+          alert("រទេះរបស់អ្នកនៅទទេ!");
+          return;
+        }
+        let orderMessage = "🛍️ *NEW ORDER* 🛍️\n\n";
+        cart.forEach((item) => {
+          orderMessage += `📦 ${item.name}\n   Quantity: ${item.quantity} x $${item.price} = $${item.price * item.quantity}\n`;
+        });
+        orderMessage += `\n💰 *TOTAL: $${calculateTotal(cart)}*\n\n`;
+        orderMessage += `👤 Customer: \n📞 Phone: \n📍 Address: `;
+        const phone = "85512345678";
+        const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(orderMessage)}`;
+        window.open(whatsappUrl, "_blank");
+      }
+
+      function renderCart() {
+        const cart = getCart();
+        const container = document.getElementById("cart-container");
+        if (cart.length === 0) {
+          container.innerHTML = `<div class="cart-empty">
+          <h2>🛒 រទេះរបស់អ្នកនៅទទេ</h2>
+          <p style="margin-bottom: 24px; color: #64748b;">បន្ថែមផលិតផលដើម្បីចាប់ផ្តើមទិញ</p>
+          <a href="index.html">ត្រឡប់ទៅទំព័រដើម →</a>
+        </div>`;
+          return;
+        }
+        const total = calculateTotal(cart);
+        container.innerHTML = `
+        <div class="cart-items">
+          ${cart
+            .map(
+              (item) => `
+            <div class="cart-item">
+              <img src="${item.image}" alt="${item.name}">
+              <div class="item-info">
+                <h4>${item.name}</h4>
+                <div class="item-price">$${item.price}</div>
+              </div>
+              <div class="item-quantity">
+                <button onclick="updateQuantity(${item.id}, -1)">−</button>
+                <span>${item.quantity}</span>
+                <button onclick="updateQuantity(${item.id}, 1)">+</button>
+              </div>
+              <div class="item-total">$${(item.price * item.quantity).toFixed(2)}</div>
+              <button class="remove-item" onclick="removeItem(${item.id})">🗑️</button>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+        <div class="cart-summary">
+          <h3>សង្ខេបការបញ្ជាទិញ</h3>
+          <div class="total-price">សរុប: $${total.toFixed(2)}</div>
+          <button class="checkout-btn" onclick="checkout()">📱 បញ្ជាទិញតាម WhatsApp</button>
+          <p style="margin-top: 16px; font-size: 14px; color: #64748b;">✨ ដឹកជញ្ជូនឥតគិតថ្លៃសម្រាប់ការបញ្ជាទិញលើស $50</p>
+        </div>
+      `;
+      }
+
+      renderCart();
+      updateCartCount();
+    </script>
+  </body>
+</html>
